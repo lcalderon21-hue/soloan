@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alquiler de Lavadoras - ¡Fácil, Rápido y al Mejor Precio!</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.8/index.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.0.8/index.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --azul-oscuro: #1a3a5c;
+            --azul-medio: #2563eb;
+            --azul-claro: #3b82f6;
+            --celeste: #60a5fa;
+            --celeste-claro: #93c5fd;
+            --celeste-bg: #dbeafe;
+            --blanco: #ffffff;
+            --gris-claro: #f0f7ff;
+            --gris: #64748b;
+            --exito: #10b981;
+            --peligro: #ef4444;
+            --advertencia: #f59e0b;
+            --sombra: 0 4px 20px rgba(37, 99, 235, 0.12);
+            --sombra-hover: 0 8px 30px rgba(37, 99, 235, 0.2);
+            --radio: 16px;
+        }
+        body {
+            font-family: 'Inter', 'Poppins', sans-serif;
+            background: var(--gris-claro);
+            color: #1e293b;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul-medio) 100%);
+            color: var(--blanco);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+        }
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+        .logo svg { flex-shrink: 0; }
+        nav { display: flex; gap: 8px; flex-wrap: wrap; }
+        nav button {
+            background: rgba(255,255,255,0.1);
+            color: var(--blanco);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 8px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        nav button:hover { background: rgba(255,255,255,0.25); transform: translateY(-1px); }
+        nav button.active { background: var(--blanco); color: var(--azul-medio); }
+
+        /* SECCIONES */
+        .seccion { display: none; animation: fadeIn 0.4s ease; }
+        .seccion.activa { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .container { max-width: 1200px; margin: 0 auto; padding: 30px 24px; }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, var(--azul-medio) 0%, var(--celeste) 50%, var(--celeste-claro) 100%);
+            color: var(--blanco);
+            padding: 60px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 800px; margin: 0 auto; }
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .hero p {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            margin-bottom: 30px;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-illustration {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0 10px;
+        }
+
+        /* TARJETAS DE PLANES */
+        .planes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 800px;
+            margin: 40px auto;
+        }
+        .plan-card {
+            background: var(--blanco);
+            border-radius: var(--radio);
+            padding: 36px 28px;
+            text-align: center;
+            box-shadow: var(--sombra);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        .plan-card:hover { transform: translateY(-6px); box-shadow: var(--sombra-hover); border-color: var(--celeste); }
+        .plan-card.destacado { border-color: var(--azul-medio); }
+        .plan-card.destacado::before {
+            content: '⭐ MÁS POPULAR';
+            position: absolute;
+            top: 16px;
+            right: -30px;
+            background: var(--azul-medio);
+            color: white;
+            padding: 4px 40px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            transform: rotate(45deg);
+        }
+        .plan-icon { margin-bottom: 16px; }
+        .plan-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.4rem;
+            color: var(--azul-oscuro);
+            margin-bottom: 8px;
+        }
+        .plan-precio {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--azul-medio);
+            margin: 12px 0;
+        }
+        .plan-precio small { font-size: 0.9rem; color: var(--gris); font-weight: 400; }
+        .plan-features {
+            list-style: none;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .plan-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--celeste-bg);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+        .plan-features li::before { content: '✓'; color: var(--exito); font-weight: 700; }
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--azul-medio), var(--celeste));
+            color: var(--blanco);
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4); }
+        .btn-secondary {
+            background: var(--blanco);
+            color: var(--azul-medio);
+            border: 2px solid var(--azul-medio);
+        }
+        .btn-secondary:hover { background: var(--celeste-bg); }
+        .btn-exito {
+            background: linear-gradient(135deg, var(--exito), #059669);
+            color: var(--blanco);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+        .btn-exito:hover { transform: translateY(-2px); }
+        .btn-peligro {
+            background: var(--peligro);
+            color: var(--blanco);
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+        .btn-block { width: 100%; }
+
+        /* FORMULARIO */
+        .form-container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: var(--blanco);
+            border-radius: var(--radio);
+            padding: 40px 32px;
+            box-shadow: var(--sombra);
+        }
+        .form-container h2 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--azul-oscuro);
+            margin-bottom: 8px;
+            font-size: 1.6rem;
+        }
+        .form-subtitle { color: var(--gris); margin-bottom: 28px; }
+        .form-group { margin-bottom: 22px; }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--azul-oscuro);
+            font-size: 0.95rem;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s;
+            background: var(--gris-claro);
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--azul-medio);
+            background: var(--blanco);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+
+        .radio-group { display: flex; gap: 12px; flex-wrap: wrap; }
+        .radio-option {
+            flex: 1;
+            min-width: 140px;
+            position: relative;
+        }
+        .radio-option input { position: absolute; opacity: 0; }
+        .radio-option label {
+            display: block;
+            padding: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+            background: var(--gris-claro);
+            font-weight: 500;
+        }
+        .radio-option input:checked + label {
+            border-color: var(--azul-medio);
+            background: var(--celeste-bg);
+            color: var(--azul-medio);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        .radio-option label .precio-tag {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--azul-medio);
+            margin-top: 4px;
+        }
+
+        /* RESUMEN */
+        .resumen {
+            background: linear-gradient(135deg, var(--celeste-bg), #eff6ff);
+            border: 2px solid var(--celeste-claro);
+            border-radius: var(--radio);
+            padding: 24px;
+            margin: 24px 0;
+        }
+        .resumen h3 {
+            color: var(--azul-oscuro);
+            margin-bottom: 16px;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .resumen-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(37, 99, 235, 0.1);
+            font-size: 0.95rem;
+        }
+        .resumen-item:last-child { border-bottom: none; }
+        .resumen-item .label { color: var(--gris); }
+        .resumen-item .valor { font-weight: 600; color: var(--azul-oscuro); }
+        .resumen-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px 0 0;
+            margin-top: 8px;
+            border-top: 2px solid var(--azul-medio);
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--azul-medio);
+        }
+
+        /* PAGO INFO */
+        .pago-info {
+            background: #fef3c7;
+            border: 1px solid #fbbf24;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 16px 0;
+            font-size: 0.9rem;
+            display: none;
+        }
+        .pago-info.visible { display: block; animation: fadeIn 0.3s; }
+        .pago-info strong { color: #92400e; }
+
+        /* CONFIRMACIÓN */
+        .confirmacion-screen {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .confirmacion-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--exito), #059669);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            animation: popIn 0.5s ease;
+        }
+        @keyframes popIn { 0% { transform: scale(0); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+        .confirmacion-screen h2 {
+            color: var(--exito);
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 12px;
+        }
+        .confirmacion-screen .mensaje {
+            color: var(--gris);
+            margin-bottom: 30px;
+            font-size: 1.05rem;
+        }
+        .detalle-confirmacion {
+            background: var(--blanco);
+            border-radius: var(--radio);
+            padding: 28px;
+            box-shadow: var(--sombra);
+            text-align: left;
+            max-width: 500px;
+            margin: 0 auto 24px;
+        }
+
+        /* PANEL ADMIN */
+        .login-container {
+            max-width: 420px;
+            margin: 60px auto;
+            background: var(--blanco);
+            border-radius: var(--radio);
+            padding: 40px 32px;
+            box-shadow: var(--sombra);
+            text-align: center;
+        }
+        .login-container h2 {
+            color: var(--azul-oscuro);
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 8px;
+        }
+        .login-container p { color: var(--gris); margin-bottom: 24px; font-size: 0.9rem; }
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .admin-header h2 { font-family: 'Poppins', sans-serif; color: var(--azul-oscuro); }
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+        .stat-card {
+            background: var(--blanco);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--sombra);
+        }
+        .stat-card .numero {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--azul-medio);
+        }
+        .stat-card .stat-label {
+            font-size: 0.85rem;
+            color: var(--gris);
+            margin-top: 4px;
+        }
+        .tabla-container {
+            background: var(--blanco);
+            border-radius: var(--radio);
+            box-shadow: var(--sombra);
+            overflow: hidden;
+        }
+        .tabla-scroll { overflow-x: auto; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+        thead { background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-medio)); color: var(--blanco); }
+        th { padding: 14px 16px; text-align: left; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        td { padding: 14px 16px; border-bottom: 1px solid #f1f5f9; font-size: 0.9rem; }
+        tbody tr:hover { background: var(--celeste-bg); }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        .badge-pendiente { background: #fef3c7; color: #92400e; }
+        .badge-confirmada { background: #d1fae5; color: #065f46; }
+        .badge-finalizada { background: #e2e8f0; color: #475569; }
+        .estado-select {
+            padding: 6px 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-family: inherit;
+            cursor: pointer;
+            background: var(--blanco);
+        }
+        .acciones-cell { display: flex; gap: 6px; flex-wrap: wrap; }
+
+        /* FOOTER */
+        footer {
+            background: var(--azul-oscuro);
+            color: rgba(255,255,255,0.8);
+            text-align: center;
+            padding: 30px 24px;
+            margin-top: 60px;
+            font-size: 0.9rem;
+        }
+        footer strong { color: var(--blanco); }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+        .modal-overlay.visible { display: flex; animation: fadeIn 0.3s; }
+        .modal {
+            background: var(--blanco);
+            border-radius: var(--radio);
+            padding: 32px;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+        }
+        .modal h3 { margin-bottom: 12px; color: var(--azul-oscuro); }
+        .modal p { color: var(--gris); margin-bottom: 20px; }
+        .modal-actions { display: flex; gap: 12px; justify-content: center; }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--azul-oscuro);
+            color: var(--blanco);
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            z-index: 3000;
+            transform: translateX(120%);
+            transition: transform 0.4s ease;
+            max-width: 350px;
+        }
+        .toast.visible { transform: translateX(0); }
+        .toast.error { background: var(--peligro); }
+        .toast.success { background: var(--exito); }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header-inner { padding: 12px 16px; }
+            .logo { font-size: 1.1rem; }
+            nav button { padding: 6px 12px; font-size: 0.8rem; }
+            .hero { padding: 40px 16px; }
+            .container { padding: 20px 16px; }
+            .form-container { padding: 28px 20px; }
+            .planes-grid { gap: 20px; }
+            .plan-card { padding: 28px 20px; }
+            th, td { padding: 10px 12px; font-size: 0.8rem; }
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.5rem; }
+            .plan-precio { font-size: 1.8rem; }
+            .radio-group { flex-direction: column; }
+            .radio-option { min-width: 100%; }
+        }
+
+        /* FEATURES SECTION */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin: 40px auto;
+            max-width: 900px;
+        }
+        .feature-item {
+            text-align: center;
+            padding: 24px 16px;
+            background: var(--blanco);
+            border-radius: var(--radio);
+            box-shadow: var(--sombra);
+        }
+        .feature-item h4 { color: var(--azul-oscuro); margin: 12px 0 6px; font-size: 1rem; }
+        .feature-item p { color: var(--gris); font-size: 0.9rem; }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gris);
+        }
+        .empty-state svg { margin-bottom: 16px; opacity: 0.5; }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="header-inner">
+        <div class="logo" onclick="mostrarSeccion('inicio')">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                <rect x="4" y="2" width="28" height="32" rx="4" fill="white" opacity="0.9"/>
+                <circle cx="18" cy="20" r="9" fill="#60a5fa" stroke="#1a3a5c" stroke-width="2"/>
+                <circle cx="18" cy="20" r="5" fill="white" opacity="0.6"/>
+                <rect x="10" y="6" width="16" height="4" rx="2" fill="#1a3a5c" opacity="0.3"/>
+                <circle cx="12" cy="8" r="1.5" fill="#60a5fa"/>
+                <circle cx="17" cy="8" r="1.5" fill="#60a5fa"/>
+            </svg>
+            <span>ALQUILER DE LAVADORAS</span>
+        </div>
+        <nav>
+            <button onclick="mostrarSeccion('inicio')" id="nav-inicio" class="active">🏠 Inicio</button>
+            <button onclick="mostrarSeccion('reservar')" id="nav-reservar">📅 Reservar</button>
+            <button onclick="mostrarSeccion('admin')" id="nav-admin">🔐 Admin</button>
+        </nav>
+    </div>
+</header>
+
+<!-- SECCIÓN INICIO -->
+<div class="seccion activa" id="seccion-inicio">
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-illustration">
+                <svg width="200" height="180" viewBox="0 0 200 180" fill="none">
+                    <rect x="40" y="10" width="120" height="160" rx="12" fill="white" opacity="0.95"/>
+                    <rect x="40" y="10" width="120" height="160" rx="12" stroke="white" stroke-width="3"/>
+                    <rect x="55" y="22" width="90" height="20" rx="6" fill="#dbeafe"/>
+                    <circle cx="70" cy="32" r="5" fill="#2563eb"/>
+                    <circle cx="85" cy="32" r="5" fill="#60a5fa"/>
+                    <circle cx="100" cy="32" r="5" fill="#93c5fd"/>
+                    <rect x="115" y="28" width="20" height="8" rx="4" fill="#2563eb"/>
+                    <circle cx="100" cy="105" r="40" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+                    <circle cx="100" cy="105" r="28" fill="#93c5fd" opacity="0.5"/>
+                    <circle cx="100" cy="105" r="16" fill="white" opacity="0.6"/>
+                    <path d="M85 95 Q100 85 115 95 Q110 110 100 115 Q90 110 85 95Z" fill="#60a5fa" opacity="0.4"/>
+                    <circle cx="60" cy="155" r="4" fill="#2563eb"/>
+                    <circle cx="140" cy="155" r="4" fill="#2563eb"/>
+                </svg>
+            </div>
+            <h1>¡Tu ropa limpia sin necesidad de comprar una lavadora!</h1>
+            <p>Alquila fácil, rápido y al mejor precio. Te llevamos la lavadora hasta tu puerta.</p>
+            <button class="btn btn-primary" onclick="mostrarSeccion('reservar')" style="font-size:1.1rem; padding: 16px 40px;">
+                📅 RESERVAR AHORA
+            </button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="features">
+            <div class="feature-item">
+                <svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#dbeafe"/><text x="24" y="30" text-anchor="middle" font-size="22">🚚</text></svg>
+                <h4>Entrega a Domicilio</h4>
+                <p>Llevamos la lavadora hasta tu hogar en la fecha y hora que elijas.</p>
+            </div>
+            <div class="feature-item">
+                <svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#dbeafe"/><text x="24" y="30" text-anchor="middle" font-size="22">⚡</text></svg>
+                <h4>Rápido y Fácil</h4>
+                <p>Reserva en menos de 1 minuto. Sin complicaciones ni trámites.</p>
+            </div>
+            <div class="feature-item">
+                <svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#dbeafe"/><text x="24" y="30" text-anchor="middle" font-size="22">💰</text></svg>
+                <h4>Mejor Precio</h4>
+                <p>Precios accesibles. Paga solo por el tiempo que necesitas.</p>
+            </div>
+        </div>
+
+        <h2 style="text-align:center; font-family:'Poppins',sans-serif; color:var(--azul-oscuro); margin-bottom:8px; font-size:1.8rem;">Nuestros Planes de Alquiler</h2>
+        <p style="text-align:center; color:var(--gris); margin-bottom:10px;">Elige el plan que mejor se adapte a tus necesidades</p>
+
+        <div class="planes-grid">
+            <div class="plan-card">
+                <div class="plan-icon">
+                    <svg width="80" height="80" viewBox="0 0 80 80">
+                        <rect x="10" y="5" width="60" height="70" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                        <rect x="18" y="12" width="44" height="10" rx="4" fill="#93c5fd"/>
+                        <circle cx="40" cy="48" r="18" fill="#60a5fa" stroke="#2563eb" stroke-width="2"/>
+                        <circle cx="40" cy="48" r="10" fill="white" opacity="0.5"/>
+                        <text x="40" y="52" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a3a5c">12h</text>
+                    </svg>
+                </div>
+                <h3>Alquiler por 12 Horas</h3>
+                <div class="plan-precio">$18.000 <small>COP</small></div>
+                <ul class="plan-features">
+                    <li>Lavadora entregada en tu hogar</li>
+                    <li>12 horas de uso continuo</li>
+                    <li>Ideal para cargas moderadas</li>
+                    <li>Recogida incluida</li>
+                </ul>
+                <button class="btn btn-secondary btn-block" onclick="reservarPlan('12')">RESERVAR AHORA</button>
+            </div>
+
+            <div class="plan-card destacado">
+                <div class="plan-icon">
+                    <svg width="80" height="80" viewBox="0 0 80 80">
+                        <rect x="10" y="5" width="60" height="70" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                        <rect x="18" y="12" width="44" height="10" rx="4" fill="#60a5fa"/>
+                        <circle cx="40" cy="48" r="18" fill="#2563eb" stroke="#1a3a5c" stroke-width="2"/>
+                        <circle cx="40" cy="48" r="10" fill="white" opacity="0.5"/>
+                        <text x="40" y="52" text-anchor="middle" font-size="12" font-weight="bold" fill="white">24h</text>
+                    </svg>
+                </div>
+                <h3>Alquiler por 24 Horas</h3>
+                <div class="plan-precio">$22.000 <small>COP</small></div>
+                <ul class="plan-features">
+                    <li>Lavadora entregada en tu hogar</li>
+                    <li>24 horas de uso continuo</li>
+                    <li>Ideal para cargas grandes</li>
+                    <li>Recogida incluida</li>
+                    <li>Mejor relación calidad-precio</li>
+                </ul>
+                <button class="btn btn-primary btn-block" onclick="reservarPlan('24')">RESERVAR AHORA</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SECCIÓN RESERVAR -->
+<div class="seccion" id="seccion-reservar">
+    <div class="container">
+        <div class="form-container" id="formulario-reserva">
+            <h2>📅 Realiza tu Reserva</h2>
+            <p class="form-subtitle">Completa el formulario en menos de 1 minuto</p>
+
+            <form id="formReserva" onsubmit="return false;">
+                <div class="form-group">
+                    <label for="nombre">👤 Nombre completo</label>
+                    <input type="text" id="nombre" placeholder="Ej: Juan Pérez" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="celular">📱 Número de celular / WhatsApp</label>
+                    <input type="tel" id="celular" placeholder="Ej: 300 123 4567" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fecha">📆 Fecha de entrega</label>
+                        <input type="date" id="fecha" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hora">🕐 Hora de entrega</label>
+                        <input type="time" id="hora" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>⏱️ Duración del alquiler</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="duracion12" name="duracion" value="12" onchange="actualizarResumen()">
+                            <label for="duracion12">
+                                12 Horas
+                                <span class="precio-tag">$18.000</span>
+                            </label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="duracion24" name="duracion" value="24" onchange="actualizarResumen()">
+                            <label for="duracion24">
+                                24 Horas
+                                <span class="precio-tag">$22.000</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>💳 Método de pago</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="pagoEfectivo" name="pago" value="efectivo" onchange="actualizarResumen()">
+                            <label for="pagoEfectivo">💵 Efectivo</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="pagoNequi" name="pago" value="nequi" onchange="actualizarResumen()">
+                            <label for="pagoNequi">📲 Nequi</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pago-info" id="infoEfectivo">
+                    <strong>💵 Pago en efectivo:</strong> El pago se realizará en efectivo al momento de recibir la lavadora.
+                </div>
+                <div class="pago-info" id="infoNequi">
+                    <strong>📲 Pago por Nequi:</strong> Puedes realizar tu pago mediante transferencia a Nequi.<br>
+                    <strong>Número Nequi:</strong> <span id="numeroNequi">Configurar número</span><br>
+                    <strong>Titular:</strong> <span id="titularNequi">Configurar titular</span>
+                </div>
+
+                <!-- RESUMEN -->
+                <div class="resumen" id="resumenReserva" style="display:none;">
+                    <h3>📋 Resumen de tu Reserva</h3>
+                    <div class="resumen-item">
+                        <span class="label">Nombre:</span>
+                        <span class="valor" id="resNombre">-</span>
+                    </div>
+                    <div class="resumen-item">
+                        <span class="label">Celular:</span>
+                        <span class="valor" id="resCelular">-</span>
+                    </div>
+                    <div class="resumen-item">
+                        <span class="label">Fecha:</span>
+                        <span class="valor" id="resFecha">-</span>
+                    </div>
+                    <div class="resumen-item">
+                        <span class="label">Hora:</span>
+                        <span class="valor" id="resHora">-</span>
+                    </div>
+                    <div class="resumen-item">
+                        <span class="label">Duración:</span>
+                        <span class="valor" id="resDuracion">-</span>
+                    </div>
+                    <div class="resumen-item">
+                        <span class="label">Método de pago:</span>
+                        <span class="valor" id="resPago">-</span>
+                    </div>
+                    <div class="resumen-total">
+                        <span>TOTAL A PAGAR:</span>
+                        <span id="resPrecio">$0 COP</span>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-exito btn-block" onclick="confirmarReserva()" style="margin-top: 20px; font-size: 1.05rem; padding: 16px;">
+                    ✅ CONFIRMAR MI RESERVA
+                </button>
+            </form>
+        </div>
+
+        <!-- PANTALLA CONFIRMACIÓN -->
+        <div class="form-container confirmacion-screen" id="pantallaConfirmacion" style="display:none;">
+            <div class="confirmacion-icon">
+                <svg width="50" height="50" viewBox="0 0 50 50"><path d="M10 25 L20 35 L40 15" stroke="white" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h2>¡Reserva Exitosa!</h2>
+            <p class="mensaje">¡Tu reserva ha sido registrada! Gracias por elegir nuestro servicio de alquiler de lavadoras.</p>
+
+            <div class="detalle-confirmacion">
+                <div class="resumen-item">
+                    <span class="label">👤 Nombre:</span>
+                    <span class="valor" id="confNombre">-</span>
+                </div>
+                <div class="resumen-item">
+                    <span class="label">📱 Celular:</span>
+                    <span class="valor" id="confCelular">-</span>
+                </div>
+                <div class="resumen-item">
+                    <span class="label">📆 Fecha:</span>
+                    <span class="valor" id="confFecha">-</span>
+                </div>
+                <div class="resumen-item">
+                    <span class="label">🕐 Hora:</span>
+                    <span class="valor" id="confHora">-</span>
+                </div>
+                <div class="resumen-item">
+                    <span class="label">⏱️ Duración:</span>
+                    <span class="valor" id="confDuracion">-</span>
+                </div>
+                <div class="resumen-item">
+                    <span class="label">💳 Pago:</span>
+                    <span class="valor" id="confPago">-</span>
+                </div>
+                <div class="resumen-total">
+                    <span>TOTAL:</span>
+                    <span id="confPrecio">$0 COP</span>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="nuevaReserva()">📅 HACER OTRA RESERVA</button>
+            <button class="btn btn-secondary" onclick="mostrarSeccion('inicio')" style="margin-top:10px;">🏠 VOLVER AL INICIO</button>
+        </div>
+    </div>
+</div>
+
+<!-- SECCIÓN ADMIN -->
+<div class="seccion" id="seccion-admin">
+    <div class="container">
+        <!-- LOGIN -->
+        <div id="adminLogin">
+            <div class="login-container">
+                <svg width="60" height="60" viewBox="0 0 60 60" style="margin-bottom:16px;">
+                    <circle cx="30" cy="30" r="28" fill="#dbeafe"/>
+                    <rect x="18" y="22" width="24" height="20" rx="3" fill="#2563eb"/>
+                    <path d="M22 22 V18 a8 8 0 0 1 16 0 V22" stroke="#2563eb" stroke-width="3" fill="none"/>
+                    <circle cx="30" cy="32" r="3" fill="white"/>
+                </svg>
+                <h2>Panel de Administración</h2>
+                <p>Ingresa tus credenciales para acceder</p>
+                <form onsubmit="return false;">
+                    <div class="form-group">
+                        <label>Usuario</label>
+                        <input type="text" id="adminUser" placeholder="Usuario" value="admin">
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña</label>
+                        <input type="password" id="adminPass" placeholder="Contraseña" value="admin123">
+                    </div>
+                    <button class="btn btn-primary btn-block" onclick="loginAdmin()">🔓 INGRESAR</button>
+                </form>
+                <p style="margin-top:16px; font-size:0.8rem; color:var(--gris);">Usuario: <strong>admin</strong> | Contraseña: <strong>admin123</strong></p>
+            </div>
+        </div>
+
+        <!-- PANEL -->
+        <div id="adminPanel" style="display:none;">
+            <div class="admin-header">
+                <h2>📊 Panel de Administración</h2>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button class="btn btn-secondary" onclick="exportarDatos()" style="padding:8px 16px; font-size:0.85rem;">📥 Exportar</button>
+                    <button class="btn btn-secondary" onclick="cerrarSesion()" style="padding:8px 16px; font-size:0.85rem;">🚪 Cerrar Sesión</button>
+                </div>
+            </div>
+
+            <div class="admin-stats" id="adminStats"></div>
+
+            <div class="tabla-container">
+                <div class="tabla-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Cliente</th>
+                                <th>Celular</th>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                                <th>Duración</th>
+                                <th>Pago</th>
+                                <th>Precio</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaReservas"></tbody>
+                    </table>
+                </div>
+                <div class="empty-state" id="emptyState" style="display:none;">
+                    <svg width="60" height="60" viewBox="0 0 60 60"><rect x="10" y="10" width="40" height="40" rx="6" fill="#e2e8f0"/><text x="30" y="35" text-anchor="middle" font-size="20">📋</text></svg>
+                    <p>No hay reservas registradas aún.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL CONFIRMACIÓN ELIMINAR -->
+<div class="modal-overlay" id="modalEliminar">
+    <div class="modal">
+        <h3>⚠️ ¿Eliminar reserva?</h3>
+        <p>Esta acción no se puede deshacer. La reserva será eliminada permanentemente.</p>
+        <div class="modal-actions">
+            <button class="btn btn-secondary" onclick="cerrarModal()" style="padding:10px 20px;">Cancelar</button>
+            <button class="btn btn-peligro" id="btnConfirmarEliminar" style="padding:10px 20px;">Eliminar</button>
+        </div>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer>
+    <p><strong>ALQUILER DE LAVADORAS</strong> © 2026 — Todos los derechos reservados</p>
+    <p style="margin-top:8px; opacity:0.7;">¡Tu ropa limpia sin necesidad de comprar una lavadora!</p>
+</footer>
+
+<script>
+// ==================== CONFIGURACIÓN ====================
+const PRECIOS = { '12': 18000, '24': 22000 };
+const ADMIN_USER = 'admin';
+const ADMIN_PASS = 'admin123';
+
+// Configuración Nequi (configurable)
+const CONFIG_NEQUI = {
+    numero: '300 123 4567',
+    titular: 'Nombre del Titular'
+};
+
+// ==================== ALMACENAMIENTO ====================
+function obtenerReservas() {
+    try {
+        return JSON.parse(localStorage.getItem('reservas_lavadoras') || '[]');
+    } catch(e) { return []; }
+}
+
+function guardarReservas(reservas) {
+    localStorage.setItem('reservas_lavadoras', JSON.stringify(reservas));
+}
+
+function generarId() {
+    return 'R' + Date.now().toString(36) + Math.random().toString(36).substr(2, 5);
+}
+
+// ==================== NAVEGACIÓN ====================
+function mostrarSeccion(seccion) {
+    document.querySelectorAll('.seccion').forEach(s => s.classList.remove('activa'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    
+    document.getElementById('seccion-' + seccion).classList.add('activa');
+    const navBtn = document.getElementById('nav-' + seccion);
+    if (navBtn) navBtn.classList.add('active');
+    
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (seccion === 'admin' && sessionStorage.getItem('admin_logged') === 'true') {
+        mostrarPanelAdmin();
+    }
+    if (seccion === 'reservar') {
+        configurarFechaMinima();
+    }
+}
+
+function reservarPlan(duracion) {
+    mostrarSeccion('reservar');
+    document.getElementById('duracion' + duracion).checked = true;
+    actualizarResumen();
+}
+
+// ==================== FORMULARIO ====================
+function configurarFechaMinima() {
+    const hoy = new Date();
+    const yyyy = hoy.getFullYear();
+    const mm = String(hoy.getMonth() + 1).padStart(2, '0');
+    const dd = String(hoy.getDate()).padStart(2, '0');
+    document.getElementById('fecha').min = `${yyyy}-${mm}-${dd}`;
+}
+
+function actualizarResumen() {
+    const nombre = document.getElementById('nombre').value.trim();
+    const celular = document.getElementById('celular').value.trim();
+    const fecha = document.getElementById('fecha').value;
+    const hora = document.getElementById('hora').value;
+    const duracion = document.querySelector('input[name="duracion"]:checked');
+    const pago = document.querySelector('input[name="pago"]:checked');
+
+    // Info de pago
+    document.getElementById('infoEfectivo').classList.remove('visible');
+    document.getElementById('infoNequi').classList.remove('visible');
+    
+    if (pago) {
+        if (pago.value === 'efectivo') {
+            document.getElementById('infoEfectivo').classList.add('visible');
+        } else if (pago.value === 'nequi') {
+            document.getElementById('infoNequi').classList.add('visible');
+            document.getElementById('numeroNequi').textContent = CONFIG_NEQUI.numero;
+            document.getElementById('titularNequi').textContent = CONFIG_NEQUI.titular;
+        }
+    }
+
+    // Mostrar resumen si hay datos suficientes
+    const hayDatosBasicos = nombre && celular && fecha && hora && duracion && pago;
+    const resumen = document.getElementById('resumenReserva');
+    
+    if (hayDatosBasicos) {
+        resumen.style.display = 'block';
+        document.getElementById('resNombre').textContent = nombre;
+        document.getElementById('resCelular').textContent = celular;
+        document.getElementById('resFecha').textContent = formatearFecha(fecha);
+        document.getElementById('resHora').textContent = hora;
+        document.getElementById('resDuracion').textContent = duracion.value + ' horas';
+        document.getElementById('resPago').textContent = pago.value === 'efectivo' ? '💵 Efectivo' : '📲 Nequi';
+        document.getElementById('resPrecio').textContent = formatearPrecio(PRECIOS[duracion.value]);
+    } else {
+        resumen.style.display = 'none';
+    }
+}
+
+// Listeners para actualizar resumen en tiempo real
+['nombre', 'celular', 'fecha', 'hora'].forEach(id => {
+    document.getElementById(id).addEventListener('input', actualizarResumen);
+});
+
+function formatearPrecio(num) {
+    return '$' + num.toLocaleString('es-CO') + ' COP';
+}
+
+function formatearFecha(fecha) {
+    if (!fecha) return '-';
+    const [y, m, d] = fecha.split('-');
+    const meses = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+    return `${parseInt(d)} ${meses[parseInt(m)-1]} ${y}`;
+}
+
+// ==================== CONFIRMAR RESERVA ====================
+function confirmarReserva() {
+    const nombre = document.getElementById('nombre').value.trim();
+    const celular = document.getElementById('celular').value.trim();
+    const fecha = document.getElementById('fecha').value;
+    const hora = document.getElementById('hora').value;
+    const duracion = document.querySelector('input[name="duracion"]:checked');
+    const pago = document.querySelector('input[name="pago"]:checked');
+
+    // Validaciones
+    if (!nombre) { mostrarToast('Por favor ingresa tu nombre completo', 'error'); document.getElementById('nombre').focus(); return; }
+    if (nombre.length < 3) { mostrarToast('El nombre debe tener al menos 3 caracteres', 'error'); return; }
+    if (!celular) { mostrarToast('Por favor ingresa tu número de celular', 'error'); document.getElementById('celular').focus(); return; }
+    if (!/^\d{7,15}$/.test(celular.replace(/\s/g, ''))) { mostrarToast('Ingresa un número de celular válido', 'error'); return; }
+    if (!fecha) { mostrarToast('Por favor selecciona una fecha', 'error'); return; }
+    
+    const fechaReserva = new Date(fecha + 'T' + (hora || '00:00'));
+    const ahora = new Date();
+    ahora.setHours(0,0,0,0);
+    if (fechaReserva < ahora) { mostrarToast('La fecha no puede ser en el pasado', 'error'); return; }
+    
+    if (!hora) { mostrarToast('Por favor selecciona una hora', 'error'); return; }
+    if (!duracion) { mostrarToast('Por favor selecciona la duración del alquiler', 'error'); return; }
+    if (!pago) { mostrarToast('Por favor selecciona un método de pago', 'error'); return; }
+
+    // Verificar conflictos de horario
+    const reservas = obtenerReservas();
+    const conflicto = verificarConflicto(reservas, fecha, hora, parseInt(duracion.value));
+    if (conflicto) {
+        mostrarToast('⚠️ Ya existe una reserva en ese horario. Por favor selecciona otra fecha/hora.', 'error');
+        return;
+    }
+
+    // Crear reserva
+    const nuevaReserva = {
+        id: generarId(),
+        nombre: nombre,
+        celular: celular,
+        fecha: fecha,
+        hora: hora,
+        duracion: parseInt(duracion.value),
+        pago: pago.value,
+        precio: PRECIOS[duracion.value],
+        estado: 'pendiente',
+        fechaCreacion: new Date().toISOString()
+    };
+
+    reservas.push(nuevaReserva);
+    guardarReservas(reservas);
+
+    // Mostrar confirmación
+    document.getElementById('formulario-reserva').style.display = 'none';
+    document.getElementById('pantallaConfirmacion').style.display = 'block';
+    
+    document.getElementById('confNombre').textContent = nombre;
+    document.getElementById('confCelular').textContent = celular;
+    document.getElementById('confFecha').textContent = formatearFecha(fecha);
+    document.getElementById('confHora').textContent = hora;
+    document.getElementById('confDuracion').textContent = duracion.value + ' horas';
+    document.getElementById('confPago').textContent = pago.value === 'efectivo' ? '💵 Efectivo' : '📲 Nequi';
+    document.getElementById('confPrecio').textContent = formatearPrecio(PRECIOS[duracion.value]);
+
+    mostrarToast('✅ ¡Reserva registrada exitosamente!', 'success');
+}
+
+function verificarConflicto(reservas, fecha, hora, duracion) {
+    const nuevaEntrada = new Date(fecha + 'T' + hora);
+    const nuevaSalida = new Date(nuevaEntrada.getTime() + duracion * 60 * 60 * 1000);
+
+    for (let r of reservas) {
+        if (r.estado === 'finalizada') continue;
+        if (r.fecha !== fecha) continue;
+        
+        const entradaExistente = new Date(r.fecha + 'T' + r.hora);
+        const salidaExistente = new Date(entradaExistente.getTime() + r.duracion * 60 * 60 * 1000);
+
+        // Verificar overlap
+        if (nuevaEntrada < salidaExistente && nuevaSalida > entradaExistente) {
+            return true;
+        }
+    }
+    return false;
+}
+
+function nuevaReserva() {
+    document.getElementById('formulario-reserva').style.display = 'block';
+    document.getElementById('pantallaConfirmacion').style.display = 'none';
+    document.getElementById('formReserva').reset();
+    document.getElementById('resumenReserva').style.display = 'none';
+    document.getElementById('infoEfectivo').classList.remove('visible');
+    document.getElementById('infoNequi').classList.remove('visible');
+}
+
+// ==================== ADMIN ====================
+function loginAdmin() {
+    const user = document.getElementById('adminUser').value.trim();
+    const pass = document.getElementById('adminPass').value;
+
+    if (user === ADMIN_USER && pass === ADMIN_PASS) {
+        sessionStorage.setItem('admin_logged', 'true');
+        mostrarPanelAdmin();
+        mostrarToast('✅ Bienvenido al panel de administración', 'success');
+    } else {
+        mostrarToast('❌ Usuario o contraseña incorrectos', 'error');
+    }
+}
+
+function cerrarSesion() {
+    sessionStorage.removeItem('admin_logged');
+    document.getElementById('adminLogin').style.display = 'block';
+    document.getElementById('adminPanel').style.display = 'none';
+    document.getElementById('adminPass').value = '';
+}
+
+function mostrarPanelAdmin() {
+    document.getElementById('adminLogin').style.display = 'none';
+    document.getElementById('adminPanel').style.display = 'block';
+    renderizarAdmin();
+}
+
+function renderizarAdmin() {
+    const reservas = obtenerReservas();
+    
+    // Ordenar por fecha descendente
+    reservas.sort((a, b) => {
+        const dateA = new Date(a.fecha + 'T' + a.hora);
+        const dateB = new Date(b.fecha + 'T' + b.hora);
+        return dateB - dateA;
+    });
+
+    // Stats
+    const total = reservas.length;
+    const pendientes = reservas.filter(r => r.estado === 'pendiente').length;
+    const confirmadas = reservas.filter(r => r.estado === 'confirmada').length;
+    const finalizadas = reservas.filter(r => r.estado === 'finalizada').length;
+    const ingresos = reservas.filter(r => r.estado !== 'finalizada').reduce((sum, r) => sum + r.precio, 0);
+
+    document.getElementById('adminStats').innerHTML = `
+        <div class="stat-card">
+            <div class="numero">${total}</div>
+            <div class="stat-label">Total Reservas</div>
+        </div>
+        <div class="stat-card">
+            <div class="numero" style="color:var(--advertencia)">${pendientes}</div>
+            <div class="stat-label">Pendientes</div>
+        </div>
+        <div class="stat-card">
+            <div class="numero" style="color:var(--exito)">${confirmadas}</div>
+            <div class="stat-label">Confirmadas</div>
+        </div>
+        <div class="stat-card">
+            <div class="numero" style="color:var(--gris)">${finalizadas}</div>
+            <div class="stat-label">Finalizadas</div>
+        </div>
+        <div class="stat-card">
+            <div class="numero" style="color:var(--exito); font-size:1.4rem;">${formatearPrecio(ingresos)}</div>
+            <div class="stat-label">Ingresos Pendientes</div>
+        </div>
+    `;
+
+    // Tabla
+    const tbody = document.getElementById('tablaReservas');
+    const emptyState = document.getElementById('emptyState');
+
+    if (reservas.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.style.display = 'block';
+        return;
+    }
+
+    emptyState.style.display = 'none';
+    tbody.innerHTML = reservas.map((r, i) => `
+        <tr>
+            <td><strong>${i + 1}</strong></td>
+            <td><strong>${escapeHtml(r.nombre)}</strong></td>
+            <td>${escapeHtml(r.celular)}</td>
+            <td>${formatearFecha(r.fecha)}</td>
+            <td>${r.hora}</td>
+            <td>${r.duracion}h</td>
+            <td>${r.pago === 'efectivo' ? '💵 Efectivo' : '📲 Nequi'}</td>
+            <td><strong>${formatearPrecio(r.precio)}</strong></td>
+            <td>
+                <select class="estado-select" onchange="cambiarEstado('${r.id}', this.value)">
+                    <option value="pendiente" ${r.estado === 'pendiente' ? 'selected' : ''}>⏳ Pendiente</option>
+                    <option value="confirmada" ${r.estado === 'confirmada' ? 'selected' : ''}>✅ Confirmada</option>
+                    <option value="finalizada" ${r.estado === 'finalizada' ? 'selected' : ''}>🏁 Finalizada</option>
+                </select>
+            </td>
+            <td>
+                <div class="acciones-cell">
+                    <button class="btn btn-peligro" onclick="solicitarEliminar('${r.id}')">🗑️</button>
+                </div>
+            </td>
+        </tr>
+    `).join('');
+}
+
+function cambiarEstado(id, nuevoEstado) {
+    const reservas = obtenerReservas();
+    const reserva = reservas.find(r => r.id === id);
+    if (reserva) {
+        reserva.estado = nuevoEstado;
+        guardarReservas(reservas);
+        renderizarAdmin();
+        mostrarToast(`Estado actualizado a: ${nuevoEstado}`, 'success');
+    }
+}
+
+let idAEliminar = null;
+
+function solicitarEliminar(id) {
+    idAEliminar = id;
+    document.getElementById('modalEliminar').classList.add('visible');
+}
+
+function cerrarModal() {
+    document.getElementById('modalEliminar').classList.remove('visible');
+    idAEliminar = null;
+}
+
+document.getElementById('btnConfirmarEliminar').addEventListener('click', function() {
+    if (idAEliminar) {
+        let reservas = obtenerReservas();
+        reservas = reservas.filter(r => r.id !== idAEliminar);
+        guardarReservas(reservas);
+        cerrarModal();
+        renderizarAdmin();
+        mostrarToast('🗑️ Reserva eliminada correctamente', 'success');
+    }
+});
+
+function exportarDatos() {
+    const reservas = obtenerReservas();
+    if (reservas.length === 0) {
+        mostrarToast('No hay datos para exportar', 'error');
+        return;
+    }
+    
+    let csv = 'ID,Nombre,Celular,Fecha,Hora,Duración,Método Pago,Precio,Estado\n';
+    reservas.forEach(r => {
+        csv += `${r.id},"${r.nombre}","${r.celular}",${r.fecha},${r.hora},${r.duracion}h,${r.pago},${r.precio},${r.estado}\n`;
+    });
+    
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `reservas_${new Date().toISOString().split('T')[0]}.csv`;
+    link.click();
+    mostrarToast('📥 Archivo CSV descargado', 'success');
+}
+
+// ==================== UTILIDADES ====================
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+function mostrarToast(mensaje, tipo = '') {
+    const toast = document.getElementById('toast');
+    toast.textContent = mensaje;
+    toast.className = 'toast visible ' + tipo;
+    setTimeout(() => { toast.classList.remove('visible'); }, 3500);
+}
+
+// ==================== INICIALIZACIÓN ====================
+document.addEventListener('DOMContentLoaded', function() {
+    configurarFechaMinima();
+    
+    // Configurar info Nequi
+    document.getElementById('numeroNequi').textContent = CONFIG_NEQUI.numero;
+    document.getElementById('titularNequi').textContent = CONFIG_NEQUI.titular;
+});
+
+// Cerrar modal con Escape
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') cerrarModal();
+});
+
+// Cerrar modal haciendo click fuera
+document.getElementById('modalEliminar').addEventListener('click', function(e) {
+    if (e.target === this) cerrarModal();
+});
+</script>
+</body>
+</html>
